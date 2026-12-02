@@ -232,3 +232,55 @@
 .app-shell.theme-light .runtime-status-summary,
 .app-shell.theme-light .runtime-clean-message { color: #5f6f83; }
 .app-shell.theme-light .runtime-path-list code { color: #2f6097; }
+
+
+/* Barebones editor pass: flat surfaces, minimal chrome, no decorative captions. */
+.app-shell .topbar { min-height: 64px; padding: 12px 18px; background: #11151a; border-color: #252b33; }
+.app-shell .topbar h1 { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.editor-brand-group { gap: 10px; }
+.app-shell .topbar-actions { gap: 6px; }
+.app-shell .save-status { margin-right: 2px; font-size: 10px; }
+.editor-history { padding-inline: 5px; border-color: #2a3038; }
+.app-shell .secondary-button, .editor-primary-button { border-radius: 5px; padding: 7px 9px; font-size: 10px; box-shadow: none; }
+.editor-primary-button { gap: 0; }
+.app-shell .workspace { min-height: calc(100vh - 64px); }
+.app-shell .panel { background: #101419; }
+.app-shell .panel-heading h2, .app-shell .panel-heading h3 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.app-shell .canvas-panel { padding-top: 18px; background: #0c1015; }
+.scene-switcher { margin: 0 auto 12px; padding: 8px; background: #101419; border-color: #2b323b; border-radius: 6px; }
+.scene-switcher > label { color: #8c98a8; font-size: 9px; letter-spacing: 0; text-transform: none; }
+.scene-switcher-actions { gap: 5px; }
+.scene-switcher-actions .secondary-button { padding: 6px 8px; font-size: 9px; }
+.app-shell .canvas-wrap { border: 1px solid #2b323b; border-radius: 7px !important; box-shadow: none !important; }
+.app-shell .asset-card { min-height: 34px; padding: 6px 7px; gap: 7px; border-radius: 5px; background: transparent; border-color: transparent; }
+.app-shell .asset-card:hover:not(:disabled) { background: #171c22; border-color: #323a45; }
+.app-shell .asset-icon { width: 22px; height: 22px; border: 0; border-radius: 3px; background: #171c22; color: #9aa8b9; font-size: 12px; font-weight: 600; }
+.app-shell .asset-card strong { font-size: 10px; font-weight: 500; }
+.editor-asset-panel .asset-group-title { margin-bottom: 5px; color: #75808e; font-size: 9px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.editor-asset-panel .asset-group + .asset-group { margin-top: 12px; }
+.editor-asset-panel .editor-asset-upload { margin-bottom: 12px; }
+.editor-asset-panel .editor-asset-library { padding-top: 0; }
+.editor-layers { margin-top: 18px; }
+.editor-layer { padding: 7px 6px; font-size: 9px; border-radius: 4px; }
+.editor-layer-type { display: none; }
+.editor-library-footer { margin-top: 10px; padding-top: 10px; }
+.properties-content { margin-top: 14px; }
+.selected-preview { margin-bottom: 14px; padding-bottom: 12px; }
+.selected-preview strong { font-size: 11px; }
+.selected-preview small { font-size: 9px; }
+.preview-dot, .editor-inspector-icon, .scene-mode-badge, .canvas-size, .editor-project-badge, .editor-status-dot, .panel-description, .editor-microcopy, .editor-shortcuts { display: none !important; }
+.editor-preview-info { margin-top: 18px; padding: 0; text-align: left; }
+.editor-preview-info > span, .editor-preview-info h3, .editor-preview-info small { display: none; }
+.editor-preview-info p { margin: 0; color: #778494; font-size: 10px; line-height: 1.5; }
+.editor-property-section { padding-top: 14px; margin-top: 14px; }
+.editor-property-section h3 { margin-bottom: 12px; }
+.editor-property-section h3 > span { display: none; }
+.editor-action-note, .editor-map-note { display: none; }
+.image-upload-helper { color: #687586; font-size: 8px; line-height: 1.4; }
+.background-description { display: none; }
+.background-reset { margin-top: 8px; }
+.app-shell.theme-light .topbar, .app-shell.theme-light .panel, .app-shell.theme-light .scene-switcher { background: #f7f7f5; }
+.app-shell.theme-light .canvas-panel { background: #efefec; }
+.app-shell.theme-light .asset-card:hover:not(:disabled) { background: #eceeec; border-color: #d3d6d2; }
+.app-shell.theme-light .asset-icon { background: #eceeec; color: #59636f; }
+.app-shell.theme-light .canvas-wrap { border-color: #cfd2ce; }

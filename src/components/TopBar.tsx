@@ -36,25 +36,25 @@ export function TopBar({ projectName, onRename, projectActions, saveStatus, prev
     <header className="topbar">
       <div className="editor-brand-group">
         <BackLink href="/" title="Back to home">Home</BackLink>
-        <div><p className="eyebrow">Infotainment Scene Builder</p><h1><button className="editor-project-name" title="Rename project" disabled={preview} onClick={() => {
-                  const name = window.prompt("Project name", projectName);
-                  if (name?.trim()) onRename(name.trim().slice(0, 100));
-                }}>{projectName} <span aria-hidden="true">✎</span></button><span className="editor-project-badge">PERSONAL WORKSPACE</span></h1></div>
+        <h1><button className="editor-project-name" title="Rename project" disabled={preview} onClick={() => {
+          const name = window.prompt("Project name", projectName);
+          if (name?.trim()) onRename(name.trim().slice(0, 100));
+        }}>{projectName}</button></h1>
       </div>
       <div className="topbar-actions">
         {projectActions}
         <RuntimeCompatibilityButton report={compatibility} />
-        <span className="save-status" role="status"><span className="editor-status-dot" />{saveStatus}</span>
+        <span className="save-status" role="status">{saveStatus}</span>
         <div className="editor-history">
           <button className="editor-icon-button" onClick={onUndo} disabled={!canUndo} aria-label="Undo" title="Undo (⌘/Ctrl Z)">↶</button>
           <button className="editor-icon-button" onClick={onRedo} disabled={!canRedo} aria-label="Redo" title="Redo (⌘/Ctrl Shift Z)">↷</button>
         </div>
-        <button className="secondary-button" onClick={onToggleTheme} disabled={preview} title="Use this theme in the editor and Pi runtime">{theme === "light" ? "☾ Dark" : "☀ Light"}</button>
-        <button className={`secondary-button preview-toggle${preview ? " active" : ""}`} onClick={onTogglePreview} aria-pressed={preview}>{preview ? "◈ Back to edit" : "▷ Preview"}</button>
+        <button className="secondary-button" onClick={onToggleTheme} disabled={preview} title="Use this theme in the editor and Pi runtime">{theme === "light" ? "Dark" : "Light"}</button>
+        <button className={`secondary-button preview-toggle${preview ? " active" : ""}`} onClick={onTogglePreview} aria-pressed={preview}>{preview ? "Back to edit" : "Preview"}</button>
         <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" onChange={importFile} />
         <button className="secondary-button" onClick={() => importInput.current?.click()} disabled={preview}>Import JSON</button>
         <button className="secondary-button" onClick={onExportJson}>JSON</button>
-        <button className="editor-primary-button" onClick={onExportPackage}>Export package <span aria-hidden="true">↗</span></button>
+        <button className="editor-primary-button" onClick={onExportPackage}>Export package</button>
       </div>
     </header>
   );

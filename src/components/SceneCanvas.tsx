@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DragEvent } from "react";
 import type { Stage as KonvaStage } from "konva/lib/Stage";
-import { Circle, Group, Layer, Rect, Stage, Transformer } from "react-konva";
+import { Group, Layer, Rect, Stage, Transformer } from "react-konva";
 import type { Group as KonvaGroup } from "konva/lib/Group";
 import type { Transformer as KonvaTransformer } from "konva/lib/shapes/Transformer";
 import type { KonvaEventObject } from "konva/lib/Node";
@@ -45,11 +45,7 @@ export function SceneCanvas({ elements, background, selectedId, onSelect, onMove
   const [availableWidth, setAvailableWidth] = useState(CANVAS_WIDTH + 18);
   const scale = Math.max(0.001, Math.min(1, (availableWidth - 18) / CANVAS_WIDTH));
   const light = theme === "light";
-  const palette = light ? {
-    stage: "#f5f2eb", stage2: "#ebe6dc",
-  } : {
-    stage: "#13233b", stage2: "#080f1e",
-  };
+  const stageColor = light ? "#f5f4f0" : "#111827";
 
   useEffect(() => {
     const container = containerRef.current;
@@ -111,10 +107,6 @@ export function SceneCanvas({ elements, background, selectedId, onSelect, onMove
 
   return (
     <section className={`canvas-panel${preview ? " is-preview" : " is-editing"}`} style={{ minWidth: 0 }} aria-label="Infotainment scene canvas">
-      <div className="scene-toolbar scene-toolbar-compact" style={{ maxWidth: CANVAS_WIDTH }}>
-        <span className="scene-mode-badge">{preview ? "Preview" : "Edit"}</span>
-        <span className="canvas-size">{CANVAS_WIDTH} × {CANVAS_HEIGHT} · {Math.round(scale * 100)}%</span>
-      </div>
       <div className="scene-switcher" style={{ maxWidth: CANVAS_WIDTH }}>
         <label>Scene
           <select value={currentSceneId} onChange={(event) => onSceneChange(event.target.value)} disabled={preview}>
@@ -130,19 +122,14 @@ export function SceneCanvas({ elements, background, selectedId, onSelect, onMove
       </div>
 
       <div className="canvas-viewport" ref={containerRef} style={{ width: "100%", maxWidth: CANVAS_WIDTH + 18, margin: "0 auto" }}>
-        <div className="canvas-wrap" onDragOver={handleDragOver} onDrop={handleDrop} style={{ width: "100%", boxSizing: "border-box", padding: 8, borderRadius: 18, background: light ? "#ddd8ce" : "#080f1d", boxShadow: "0 24px 70px #00000035", position: "relative" }}>
+        <div className="canvas-wrap" onDragOver={handleDragOver} onDrop={handleDrop} style={{ width: "100%", boxSizing: "border-box", padding: 8, borderRadius: 8, background: light ? "#e5e2dc" : "#090d13", boxShadow: "none", position: "relative" }}>
           <Stage ref={stageRef} width={CANVAS_WIDTH * scale} height={CANVAS_HEIGHT * scale}
             scaleX={scale} scaleY={scale}
             onMouseDown={clearSelection} onTouchStart={clearSelection}>
             <Layer>
               <Group listening={false}>
-                {background ? <Rect width={CANVAS_WIDTH} height={CANVAS_HEIGHT} cornerRadius={12} fill={background.color} /> : <>
-                  <Rect width={CANVAS_WIDTH} height={CANVAS_HEIGHT} cornerRadius={12}
-                    fillLinearGradientStartPoint={{ x: 0, y: 0 }} fillLinearGradientEndPoint={{ x: 850, y: 620 }}
-                    fillLinearGradientColorStops={[0, palette.stage, 0.55, light ? "#f1ede5" : "#0b1628", 1, palette.stage2]} />
-                  <Circle x={780} y={240} radius={300} fillRadialGradientStartRadius={0} fillRadialGradientEndRadius={300}
-                    fillRadialGradientColorStops={[0, "#24509a18", 1, "#24509a00"]} />
-                </>}
+                {background ? <Rect width={CANVAS_WIDTH} height={CANVAS_HEIGHT} cornerRadius={8} fill={background.color} /> :
+                  <Rect width={CANVAS_WIDTH} height={CANVAS_HEIGHT} cornerRadius={8} fill={stageColor} />}
                 {background?.image && <>
                   <SceneImage src={background.image} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} fit={background.fit ?? "cover"} />
                   <Rect width={CANVAS_WIDTH} height={CANVAS_HEIGHT} fill="#000000" opacity={background.overlay ?? 0.25} listening={false} />

@@ -19,8 +19,7 @@ type AssetPanelProps = {
 export function AssetPanel({ elements, selectedId, onSelect, onAdd, onUploadImage, sceneSettings, onReset, preview }: AssetPanelProps) {
   return (
     <aside className="panel asset-panel editor-asset-panel">
-      <div className="panel-heading"><h2>Components</h2><span className="asset-count">{ASSETS.length}</span></div>
-      <p className="panel-description">Click or drag to add a component.</p>
+      <div className="panel-heading"><h2>Components</h2></div>
       <div className="editor-asset-upload"><ImageUpload onUpload={onUploadImage} disabled={preview} /></div>
       <div className="editor-asset-library" role="region" aria-label="Component library" tabIndex={0}>
         {ASSET_GROUPS.map((group) => (
@@ -45,7 +44,7 @@ export function AssetPanel({ elements, selectedId, onSelect, onAdd, onUploadImag
                   disabled={preview}
                 >
                   <span className={`asset-icon asset-icon-${asset.type}`} aria-hidden="true">{asset.icon}</span>
-                  <span className="asset-card-copy"><strong>{asset.label}</strong><small>{asset.description}</small></span>
+                  <span className="asset-card-copy"><strong>{asset.label}</strong></span>
                 </button>
               ))}
             </div>
@@ -54,16 +53,15 @@ export function AssetPanel({ elements, selectedId, onSelect, onAdd, onUploadImag
       </div>
       {sceneSettings}
       <div className="editor-layers">
-        <div className="panel-heading"><h3>Scene layers</h3><span>{elements.length}</span></div>
-        <p className="editor-microcopy">Front to back · select to inspect</p>
+        <div className="panel-heading"><h3>Layers</h3></div>
         <div className="editor-layer-list">
           {[...elements].reverse().map((element) => <button key={element.id} type="button" className={`editor-layer${selectedId === element.id ? " selected" : ""}`} onClick={() => onSelect(element.id)} disabled={preview}>
-            <span aria-hidden="true">{ASSET_BY_TYPE[element.type]?.icon ?? "◇"}</span><span>{element.text || ASSET_BY_TYPE[element.type]?.label || element.type}</span><span className="editor-layer-type">{ASSET_BY_TYPE[element.type]?.label ?? element.type}</span>
+            <span>{element.text || ASSET_BY_TYPE[element.type]?.label || element.type}</span>
           </button>)}
-          {elements.length === 0 && <p className="empty-state">A fresh canvas. Add a component above to get started.</p>}
+          {elements.length === 0 && <p className="empty-state">No layers.</p>}
         </div>
       </div>
-      <div className="editor-library-footer"><button type="button" className="editor-text-button" onClick={onReset} disabled={preview}>Restore starter scene</button></div>
+      <div className="editor-library-footer"><button type="button" className="editor-text-button" onClick={onReset} disabled={preview}>Reset scene</button></div>
     </aside>
   );
 }

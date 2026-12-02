@@ -79,3 +79,5 @@
 .editor-asset-panel .asset-group .editor-asset-list { gap: 6px; }
 .editor-asset-panel .asset-card-copy small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app-shell.theme-light .editor-asset-panel .asset-group-title { color: #6f7782; }
+
+.editor-asset-panel .asset-card-copy small { display: none; }
