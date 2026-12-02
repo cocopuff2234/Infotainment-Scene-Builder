@@ -1,15 +1,12 @@
 import type { ChangeEvent, ReactNode } from "react";
 import { useRef } from "react";
 import type { RuntimeTheme } from "../types/scene";
-import type { RuntimeCompatibilityReport } from "../utils/runtimeCompatibility";
 import { BackLink } from "./BackLink";
-import { RuntimeCompatibilityButton } from "./RuntimeCompatibilityButton";
 
 type TopBarProps = {
   projectName: string;
   onRename: (name: string) => void;
   projectActions: ReactNode;
-  saveStatus: string;
   preview: boolean;
   onTogglePreview: () => void;
   onExportJson: () => void;
@@ -17,14 +14,13 @@ type TopBarProps = {
   onImportJson: (file: File) => void;
   theme: RuntimeTheme;
   onToggleTheme: () => void;
-  compatibility: RuntimeCompatibilityReport;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: boolean;
   canRedo: boolean;
 };
 
-export function TopBar({ projectName, onRename, projectActions, saveStatus, preview, onTogglePreview, onExportJson, onExportPackage, onImportJson, theme, onToggleTheme, compatibility, onUndo, onRedo, canUndo, canRedo }: TopBarProps) {
+export function TopBar({ projectName, onRename, projectActions, preview, onTogglePreview, onExportJson, onExportPackage, onImportJson, theme, onToggleTheme, onUndo, onRedo, canUndo, canRedo }: TopBarProps) {
   const importInput = useRef<HTMLInputElement>(null);
   function importFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -43,8 +39,6 @@ export function TopBar({ projectName, onRename, projectActions, saveStatus, prev
       </div>
       <div className="topbar-actions">
         {projectActions}
-        <RuntimeCompatibilityButton report={compatibility} />
-        <span className="save-status" role="status">{saveStatus}</span>
         <div className="editor-history">
           <button className="editor-icon-button" onClick={onUndo} disabled={!canUndo} aria-label="Undo" title="Undo (⌘/Ctrl Z)">↶</button>
           <button className="editor-icon-button" onClick={onRedo} disabled={!canRedo} aria-label="Redo" title="Redo (⌘/Ctrl Shift Z)">↷</button>

@@ -15,7 +15,6 @@
 .app-shell .topbar h1 { font-size: 19px; letter-spacing: -.035em; font-weight: 550; }
 .editor-project-badge { display: inline-block; font-size: 7px; letter-spacing: .1em; font-weight: 500; color: #6f829d; border: 1px solid #263449; border-radius: 4px; padding: 4px 6px; margin-left: 9px; vertical-align: middle; }
 .app-shell .topbar-actions { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
-.app-shell .save-status { display: flex; gap: 6px; align-items: center; font-size: 10px; color: #8191a8; margin-right: 8px; }
 .editor-status-dot { width: 5px; height: 5px; border-radius: 50%; background: #7d9ab8; }
 .editor-history { display: flex; gap: 4px; padding-inline: 10px; border-left: 1px solid #263449; border-right: 1px solid #263449; }
 .editor-icon-button { display: grid; place-items: center; width: 30px; height: 31px; background: transparent; border: 0; color: #a5b8d3; font-size: 24px; border-radius: 5px; }
@@ -96,7 +95,7 @@
 .editor-preview-info small { display: block; color: #5f7fa9; font-size: 10px; line-height: 1.8; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (min-width: 1600px) { .app-shell .workspace { grid-template-columns: 260px minmax(320px, 1fr) 280px; } .app-shell .panel { padding-inline: 24px; } .app-shell .canvas-panel { padding-top: 40px; } }
-@media (max-width: 1200px) { .editor-project-badge, .app-shell .save-status { display: none; } .app-shell .workspace { grid-template-columns: 210px minmax(300px, 1fr) 224px; } .app-shell .panel { padding-inline: 13px; } .app-shell .canvas-panel { padding: 28px 18px; } .scene-mode-badge { display: block; margin: 7px 0 0 !important; } .app-shell .scene-toolbar h2 { font-size: 14px; } .app-shell .asset-card { gap: 7px; padding-inline: 8px; } .app-shell .asset-card small { font-size: 7px; } .app-shell .asset-icon { width: 29px; height: 32px; } }
+@media (max-width: 1200px) { .editor-project-badge { display: none; } .app-shell .workspace { grid-template-columns: 210px minmax(300px, 1fr) 224px; } .app-shell .panel { padding-inline: 13px; } .app-shell .canvas-panel { padding: 28px 18px; } .scene-mode-badge { display: block; margin: 7px 0 0 !important; } .app-shell .scene-toolbar h2 { font-size: 14px; } .app-shell .asset-card { gap: 7px; padding-inline: 8px; } .app-shell .asset-card small { font-size: 7px; } .app-shell .asset-icon { width: 29px; height: 32px; } }
 @media (max-width: 950px) { .app-shell .workspace { grid-template-columns: 200px minmax(300px, 1fr); } .app-shell .properties-panel { grid-column: 1 / -1; border-top: 1px solid #233047; border-left: 0; } .app-shell .properties-content { max-width: 650px; } .editor-shortcuts { display: none; } .app-shell .canvas-panel { padding-top: 28px; } .editor-preview-info { margin-top: 20px; max-width: 650px; } }
 @media (max-width: 650px) { .app-shell .topbar { padding: 16px; flex-wrap: wrap; gap: 16px; } .app-shell .topbar-actions { width: 100%; justify-content: space-between; gap: 7px; } .editor-history { border: 0; padding: 0; } .app-shell .workspace { display: flex; flex-direction: column; } .app-shell .canvas-panel { order: -1; padding: 24px 12px; } .app-shell .asset-panel { border-top: 1px solid #233047; border-right: 0; } .app-shell .panel { padding: 24px 18px; } .editor-asset-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .app-shell .asset-card small { display: none; } .app-shell .asset-card strong { font-size: 10px; } .editor-library-footer { display: none; } .editor-layer-list { max-height: 170px; } .app-shell .scene-toolbar { margin-bottom: 18px; } .app-shell .scene-toolbar .canvas-size { font-size: 8px; } .app-shell .scene-toolbar h2 { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .app-shell * { transition: none !important; } }
@@ -173,21 +172,6 @@
   text-align: center;
 }
 
-/* Runtime compatibility and package export. */
-.runtime-status-button { padding: 8px 10px; border-radius: 999px; border: 1px solid #31527a; background: #10223a; color: #9dc3ff; font-size: 10px; font-weight: 650; }
-.runtime-status-button.is-ready { border-color: #2d665b; background: #12302d; color: #9be3cf; }
-.runtime-status-button.has-errors { border-color: #7a4141; background: #341d1d; color: #efb1b1; }
-.runtime-status-dialog { width: min(620px, calc(100vw - 40px)); padding: 0; border: 1px solid #31435f; border-radius: 14px; color: #dce7f6; background: #0e1726; box-shadow: 0 24px 80px #0008; }
-.runtime-status-dialog::backdrop { background: #020617aa; }
-.runtime-status-heading { display: flex; justify-content: space-between; gap: 18px; padding: 22px 22px 18px; border-bottom: 1px solid #25354c; }
-.runtime-status-heading h2 { margin: 0; font-size: 18px; }
-.runtime-status-dialog > section, .runtime-status-summary, .runtime-clean-message { margin: 0; padding: 16px 22px 0; }
-.runtime-status-dialog section h3 { margin: 0 0 8px; color: #a9bdd8; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-.runtime-status-dialog ul { margin: 0; padding-left: 20px; color: #91a6c1; font-size: 12px; line-height: 1.7; }
-.runtime-status-summary, .runtime-clean-message { color: #8da1bc; font-size: 12px; }
-.runtime-path-list code { color: #b9d5ff; }
-.runtime-dialog-actions { display: flex; justify-content: flex-end; padding: 20px 22px 22px; }
-
 /* Light mode is both an editor preference and an exported Pi runtime theme. */
 .app-shell.theme-light { color: #1e293b; background: #f5f4f0; }
 .app-shell.theme-light .topbar { background: #faf9f6; border-color: #d8dee7; }
@@ -196,7 +180,6 @@
 .app-shell.theme-light .editor-project-badge { color: #69778a; border-color: #d6dce5; }
 .app-shell.theme-light .panel { background: #f1f0ec; border-color: #d7dde6; }
 .app-shell.theme-light .panel-description,
-.app-shell.theme-light .save-status,
 .app-shell.theme-light .canvas-size,
 .app-shell.theme-light .editor-microcopy,
 .app-shell.theme-light .hint,
@@ -224,14 +207,6 @@
 .app-shell.theme-light .editor-property-section h3 { color: #50647f; }
 .app-shell.theme-light .editor-map-note { color: #526d8c; background: #edf3f8; border-color: #cad8e7; }
 .app-shell.theme-light .canvas-wrap { border-color: #c8cdd5; }
-.app-shell.theme-light .runtime-status-button { border-color: #b8cbe0; background: #edf4fb; color: #335f92; }
-.app-shell.theme-light .runtime-status-button.is-ready { border-color: #a9d1c5; background: #e8f5f0; color: #27695c; }
-.app-shell.theme-light .runtime-status-dialog { color: #213047; background: #fffdf9; border-color: #ccd4de; }
-.app-shell.theme-light .runtime-status-heading { border-color: #d9dee5; }
-.app-shell.theme-light .runtime-status-dialog ul,
-.app-shell.theme-light .runtime-status-summary,
-.app-shell.theme-light .runtime-clean-message { color: #5f6f83; }
-.app-shell.theme-light .runtime-path-list code { color: #2f6097; }
 
 
 /* Barebones editor pass: flat surfaces, minimal chrome, no decorative captions. */
@@ -239,7 +214,6 @@
 .app-shell .topbar h1 { font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .editor-brand-group { gap: 10px; }
 .app-shell .topbar-actions { gap: 6px; }
-.app-shell .save-status { margin-right: 2px; font-size: 10px; }
 .editor-history { padding-inline: 5px; border-color: #2a3038; }
 .app-shell .secondary-button, .editor-primary-button { border-radius: 5px; padding: 7px 9px; font-size: 10px; box-shadow: none; }
 .editor-primary-button { gap: 0; }

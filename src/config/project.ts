@@ -11,7 +11,7 @@ export const RUNTIME_THEMES = ["dark", "light"] as const;
 export const DEFAULT_RUNTIME_THEME = "dark" as const;
 export const SCENE_TRANSITION_TYPES = ["instant", "fade", "slide-left", "slide-right"] as const;
 
-export const PROJECT_NAME = "Infotainment Scene";
+export const PROJECT_NAME = "Untitled";
 
 export const SCREEN_WIDTH = 1000;
 export const SCREEN_HEIGHT = 620;

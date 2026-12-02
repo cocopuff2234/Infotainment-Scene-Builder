@@ -51,11 +51,9 @@ function App() {
   const [previewProject, setPreviewProject] = useState<Project | null>(null);
   const [previewSceneId, setPreviewSceneId] = useState(recovery.project.startSceneId);
   const [warning, setWarning] = useState(recovery.warning);
-  const [localSavingPaused, setLocalSavingPaused] = useState(false);
   const localBaseValue = useRef(recovery.baseValue);
   const lastLocallySavedProject = useRef<Project | null>(null);
   const localConflict = useRef(false);
-  const [saveResult, setSaveResult] = useState<{ project: Project | null; message: string }>({ project: null, message: "" });
   const project = history.present;
   const designedScene = sceneById(project, activeSceneId) ?? startingScene(project);
   const preview = previewProject !== null;
@@ -64,7 +62,6 @@ function App() {
   const displayedScene = previewScene ?? designedScene;
   const designedElements = designedScene.elements;
   const elements = displayedScene.elements;
-  const saveStatus = !recovery.writable || localSavingPaused ? "Local recovery paused · export or save cloud" : saveResult.project === project ? saveResult.message : "Saving local draft…";
   const selectedElement = elements.find((element) => element.id === selectedId);
   const compatibility = analyzeRuntimeCompatibility(project, Object.keys(packageFiles));
 
@@ -127,14 +124,11 @@ function App() {
       try {
         localBaseValue.current = saveLocalDraft(project, undefined, localBaseValue.current);
         lastLocallySavedProject.current = project;
-        setSaveResult({ project, message: "Draft saved on this device" });
       } catch (error) {
         if (error instanceof LocalDraftConflictError) {
           localConflict.current = true;
-          setLocalSavingPaused(true);
           setWarning(error.message);
         }
-        setSaveResult({ project, message: "Local save paused · export or save cloud" });
       }
     }
     const timer = window.setTimeout(persist, 350);
@@ -355,7 +349,6 @@ function App() {
         projectName={project.name}
         onRename={(name) => commitProject((current) => ({ ...current, name }))}
         projectActions={<ProjectMenu document={project} onOpen={openProject} onNew={() => openProject(createStarterProject())} />}
-        saveStatus={saveStatus}
         preview={preview}
         onTogglePreview={togglePreview}
         onExportJson={() => downloadProject(parseProject(project))}
@@ -366,7 +359,6 @@ function App() {
         onImportJson={(file) => void importJson(file)}
         theme={project.runtime.theme}
         onToggleTheme={toggleTheme}
-        compatibility={compatibility}
         onUndo={undo}
         onRedo={redo}
         canUndo={history.past.length > 0 && !preview}
