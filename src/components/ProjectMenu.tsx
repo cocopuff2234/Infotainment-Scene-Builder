@@ -5,7 +5,7 @@ import {
   createProject, deleteProject, getProject, listProjects, ProjectConflictError, saveProject,
   type ProjectSummary,
 } from "../services/projects";
-import { supabaseConfigured, supabaseConfigurationError } from "../services/supabase";
+import { supabaseConfigured } from "../services/supabase";
 import { useAuth } from "../services/useAuth";
 import { BackLink } from "./BackLink";
 import "./ProjectMenu.css";
@@ -199,30 +199,30 @@ export function ProjectMenu({ document, onOpen, onNew }: Props) {
 
   return <>
     <div className="project-menu-toolbar" role="group" aria-label="Project and account">
-      <button type="button" className="project-menu-save" disabled={!!busy || authLoading} onClick={() => save(false)}>Save cloud</button>
-      <button type="button" onClick={showManager} aria-haspopup="dialog">Open</button>
+      {supabaseConfigured && <button type="button" className="project-menu-save" disabled={!!busy || authLoading} onClick={() => save(false)}>Save</button>}
+      {supabaseConfigured && <button type="button" onClick={showManager} aria-haspopup="dialog">Projects</button>}
       <button type="button" disabled={!!busy} onClick={newProject}>New</button>
-      {session ? <button type="button" onClick={showManager} aria-haspopup="dialog" className="project-menu-account">{session.name}</button>
-        : <a href="/login">Sign in</a>}
+      {supabaseConfigured && (session ? <button type="button" onClick={showManager} aria-haspopup="dialog" className="project-menu-account">{session.name}</button>
+        : <a href="/login">Sign in</a>)}
       <button type="button" className="project-menu-status" onClick={showManager} aria-haspopup="dialog">
-        {authLoading ? "Checking account…" : !supabaseConfigured ? "Local guest · cloud not configured" : activeLink ? dirty ? "Unsaved changes" : "Saved to cloud" : "Local draft"}
+        {authLoading ? "…" : !supabaseConfigured ? "Local" : activeLink ? dirty ? "Unsaved" : "Saved" : "Local"}
       </button>
     </div>
     <dialog ref={dialog} className="project-menu-dialog" aria-labelledby={titleId} aria-describedby={descriptionId}
       onClose={() => setIsOpen(false)}>
       <header className="project-menu-heading">
-        <div><h2 id={titleId}>Projects & account</h2><p id={descriptionId}>Save explicitly to cloud, or keep working locally. No cloud autosave.</p></div>
+        <div><h2 id={titleId}>Projects</h2><p id={descriptionId}>{supabaseConfigured ? "Save or open projects." : "This project is stored locally."}</p></div>
         <BackLink autoFocus onClick={() => dialog.current?.close()}>Back to editor</BackLink>
       </header>
       <section className="project-menu-section" aria-label="Current design" aria-busy={!!busy}>
         <h3>Current design</h3>
-        <p className="project-menu-current"><strong>{document.name}</strong><span>{activeLink ? dirty ? "Unsaved changes" : "Saved to cloud" : "Unlinked local draft"}</span></p>
+        <p className="project-menu-current"><strong>{document.name}</strong><span>{activeLink ? dirty ? "Unsaved" : "Saved" : "Local"}</span></p>
         <div className="project-menu-actions">
-          <button type="button" className="project-menu-save" disabled={!cloudReady || !!busy} onClick={() => save(false)}>Save current</button>
-          <button type="button" disabled={!cloudReady || !!busy} onClick={() => save(true)}>Save copy</button>
-          <button type="button" disabled={!!busy} onClick={newProject}>New design</button>
+          {supabaseConfigured && <button type="button" className="project-menu-save" disabled={!cloudReady || !!busy} onClick={() => save(false)}>Save</button>}
+          {supabaseConfigured && <button type="button" disabled={!cloudReady || !!busy} onClick={() => save(true)}>Save copy</button>}
+          <button type="button" disabled={!!busy} onClick={newProject}>New</button>
         </div>
-        <p className="project-menu-note">{activeLink ? "Saving updates the linked cloud project, including its name." : "The first save creates a new cloud project. Reloaded local recovery drafts are never linked to an older cloud revision."}</p>
+        {supabaseConfigured && <p className="project-menu-note">{activeLink ? "Updates this project." : "Saving creates a new project."}</p>}
       </section>
       <div aria-live="polite" role="status" className="project-menu-feedback">{busy || message}</div>
       {error && <div role="alert" className="project-menu-error"><p>{error}</p>{conflict && <div className="project-menu-actions">
@@ -230,21 +230,19 @@ export function ProjectMenu({ document, onOpen, onNew }: Props) {
         <button type="button" disabled={!cloudReady || !!busy || visibleListing?.loading} onClick={() => void refreshList()}>Refresh list</button>
       </div>}</div>}
       <section className="project-menu-section" aria-label="Account">
-        <h3>Account</h3>
-        {authLoading ? <p>Checking your account…</p> : session ? <>
+        <h3>{supabaseConfigured ? "Account" : "Storage"}</h3>
+        {!supabaseConfigured ? <div className="project-menu-configuration">
+          <strong>Local mode</strong>
+          <p>Cloud saving is unavailable.</p>
+        </div> : authLoading ? <p>Checking account…</p> : session ? <>
           <p>{session.name}{session.email && <> · {session.email}</>}</p>
           <button type="button" disabled={!!busy || !cloudReady} onClick={() => {
             void runOperation("Signing out…", async () => { await signOut(); });
           }}>Sign out</button>
-          <p className="project-menu-note">Signing out keeps the current design locally and removes its cloud linkage.</p>
-        </> : <><p>Guest mode: the local editor stays usable without an account. Sign in to save and open cloud projects.</p>
-          <div className="project-menu-actions"><a href="/login">Sign in</a><a href="/login?mode=signup">Create account</a></div></>}
+        </> : <>
+          <div className="project-menu-actions"><a href="/login">Sign in</a><a href="/login?mode=signup">Create account</a></div>
+        </>}
         {authError && <p role="alert" className="project-menu-error">{authError}</p>}
-        {!supabaseConfigured && <div className="project-menu-configuration">
-          <strong>Cloud is not configured</strong>
-          <p>{supabaseConfigurationError}</p>
-          <p>Keep editing as a local guest. To enable cloud accounts and projects, configure <code>.env.local</code> with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> (or <code>VITE_SUPABASE_ANON_KEY</code>), then restart the development server. Use only a public browser key, never a service-role or secret key.</p>
-        </div>}
       </section>
       {cloudReady && <section className="project-menu-section" aria-labelledby={`${titleId}-owned`} aria-busy={visibleListing?.loading ?? true}>
         <div className="project-menu-heading"><h3 id={`${titleId}-owned`}>Your cloud projects</h3>

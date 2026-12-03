@@ -75,7 +75,7 @@ export function ImageUpload({ onUpload, disabled = false, label = "Upload image"
         <span aria-hidden="true">↑</span>{loading ? "Processing image…" : label}
       </button>
       {loading && <button type="button" className="image-upload-cancel" onClick={() => { requestRef.current += 1; setLoading(false); setError(""); }}>Cancel upload</button>}
-      <p className="image-upload-helper" id={helperId}>PNG, JPEG or WebP · max 10 MB (10 MiB). Optimized locally and embedded in your project and exports.</p>
+      <p className="image-upload-helper" id={helperId}>PNG, JPEG or WebP · 10 MB max.</p>
       <span className="sr-only" role="status">{loading ? "Processing image. Please wait." : ""}</span>
       {error && <p className="image-upload-error" id={errorId} role="alert">{error}</p>}
     </div>

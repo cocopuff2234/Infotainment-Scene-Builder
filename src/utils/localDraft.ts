@@ -9,7 +9,7 @@ export const INVALID_DRAFT_BACKUP_KEY = `${DRAFT_KEY}:unreadable-backup`;
 type DraftStorage = Pick<Storage, "getItem" | "setItem">;
 
 export function createStarterProject(): Project {
-  return { ...buildProject(structuredClone(initialSceneElements)), name: "My cockpit" };
+  return { ...buildProject(structuredClone(initialSceneElements)), name: "Untitled" };
 }
 
 export function loadLocalDraft(storage?: DraftStorage): { project: Project; warning: string | null; writable: boolean; baseValue: string | null } {

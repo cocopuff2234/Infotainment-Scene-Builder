@@ -7,13 +7,7 @@
   display: grid;
   place-items: center;
 
-  background:
-    radial-gradient(
-      ellipse at top,
-      #172554aa 0%,
-      transparent 60%
-    ),
-    #080b12;
+  background: #080b12;
 }
 
 .login-layout { width: 100%; max-width: 400px; }
@@ -28,7 +22,7 @@
   background: #0f172a;
   border: 1px solid #1e293b;
   border-radius: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
 }
 
 .login-subtitle {
