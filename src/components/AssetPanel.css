@@ -67,3 +67,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Simplified component library styling. */
+.editor-asset-panel .asset-group-title {
+  color: #7f8b9a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.editor-asset-panel .asset-group + .asset-group { margin-top: 16px; }
+.editor-asset-panel .asset-group .editor-asset-list { gap: 6px; }
+.editor-asset-panel .asset-card-copy small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-shell.theme-light .editor-asset-panel .asset-group-title { color: #6f7782; }
